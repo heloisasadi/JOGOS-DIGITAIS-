@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#79c9ec">
+  <meta name="description" content="Estilingue & Companhia: um jogo de física, pontaria e diversão.">
+  <title>Estilingue & Companhia</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon.svg') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Estilingue & Companhia - início">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>ESTILINGUE <i>&</i> COMPANHIA</span>
+      </a>
+      <div class="top-actions">
+        <button class="icon-button" id="sound-toggle" type="button" aria-label="Ativar ou desativar som" title="Som">♫</button>
+        <button class="icon-button" id="help-button" type="button" aria-label="Como jogar" title="Como jogar">?</button>
+      </div>
+    </header>
+
+    <section class="game-frame" aria-label="Área do jogo">
+      <div class="hud">
+        <div class="hud-group">
+          <div class="hud-pill"><span class="hud-label">FASE</span><strong id="level-value">—</strong></div>
+          <div class="hud-pill score-pill"><span class="hud-label">PONTOS</span><strong id="score-value">0</strong></div>
+          <div class="hud-pill record-pill"><span class="hud-label">RECORDE</span><strong id="record-value">—</strong></div>
+        </div>
+        <div class="hud-right">
+          <div class="bird-counter" aria-label="Pássaros restantes"><span aria-hidden="true">🐦</span><strong id="birds-value">—</strong></div>
+          <button class="hud-control" id="pause-button" type="button" aria-label="Pausar jogo" title="Pausar">Ⅱ</button>
+          <button class="hud-control" id="restart-button" type="button" aria-label="Reiniciar fase" title="Reiniciar fase">↻</button>
+        </div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="game-canvas" width="1200" height="660" aria-label="Jogo de estilingue. Arraste o pássaro para trás e solte para lançar.">
+          Seu navegador não oferece suporte ao Canvas.
+        </canvas>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        <section class="screen screen-home is-visible" id="home-screen" aria-labelledby="home-title">
+          <div class="screen-card home-card">
+            <div class="eyebrow"><span></span> UMA AVENTURA DE PONTARIA</div>
+            <div class="hero-bird" aria-hidden="true">🐦</div>
+            <h1 id="home-title">ESTILINGUE<br><em>& COMPANHIA</em></h1>
+            <p>Prepare a mira, puxe o estilingue e liberte o quintal!</p>
+            <button class="primary-button" id="play-button" type="button">JOGAR <span>→</span></button>
+            <button class="text-button" id="home-help-button" type="button">COMO JOGAR</button>
+          </div>
+          <div class="home-stamp" aria-hidden="true"><span>3</span> FASES<br>DE AVENTURA</div>
+        </section>
+        <section class="screen" id="instructions-screen" aria-labelledby="instructions-title">
+          <div class="screen-card info-card">
+            <button class="close-button" data-close-screen type="button" aria-label="Fechar">×</button>
+            <div class="eyebrow"><span></span> GUIA DO QUINTAL</div>
+            <h2 id="instructions-title">MIRA, PUXA<br><em>E SOLTA!</em></h2>
+            <ol class="instruction-list">
+              <li><span>01</span><div><strong>Escolha seu pássaro</strong><small>Toque ou clique nele no estilingue.</small></div></li>
+              <li><span>02</span><div><strong>Puxe para trás</strong><small>Quanto mais puxar, mais forte será o voo.</small></div></li>
+              <li><span>03</span><div><strong>Derrube os porquinhos</strong><small>Quebre a madeira e use poucos lançamentos.</small></div></li>
+            </ol>
+            <button class="primary-button" id="instructions-play-button" type="button">ENTENDI, VAMOS! <span>→</span></button>
+          </div>
+        </section>
+        <section class="screen" id="pause-screen" aria-labelledby="pause-title">
+          <div class="screen-card compact-card">
+            <div class="pause-icon" aria-hidden="true">Ⅱ</div>
+            <div class="eyebrow"><span></span> UM RESPIRO</div>
+            <h2 id="pause-title">JOGO<br><em>PAUSADO</em></h2>
+            <button class="primary-button" id="resume-button" type="button">CONTINUAR <span>→</span></button>
+            <button class="secondary-button" id="pause-restart-button" type="button">REINICIAR FASE</button>
+          </div>
+        </section>
+        <section class="screen" id="result-screen" aria-labelledby="result-title">
+          <div class="screen-card compact-card result-card">
+            <div class="result-icon" id="result-icon" aria-hidden="true">★</div>
+            <div class="eyebrow" id="result-eyebrow"><span></span> FASE CONCLUÍDA</div>
+            <h2 id="result-title">MANDOU<br><em>BEM!</em></h2>
+            <p id="result-copy">Os porquinhos foram surpreendidos.</p>
+            <div class="final-score">PONTUAÇÃO <strong id="final-score-value">0</strong></div>
+            <button class="primary-button" id="result-primary-button" type="button">PRÓXIMA FASE <span>→</span></button>
+            <button class="secondary-button" id="result-restart-button" type="button">REJOGAR FASE</button>
+            <button class="text-button result-home-button" id="result-home-button" type="button">VOLTAR AO INÍCIO</button>
+          </div>
+        </section>
+      </div>
+      <footer class="game-footer">
+        <span><i class="status-dot"></i><span id="hint-text">Puxe o pássaro para mirar</span></span>
+        <span class="footer-tip">DICA: A TRAJETÓRIA PONTILHADA AJUDA NA MIRA</span>
+      </footer>
+    </section>
+    <footer class="page-footer"><span>FEITO PARA QUEM GOSTA DE UMA BOA MIRA</span><span>ESTILINGUE & COMPANHIA <b>© 2025</b></span></footer>
+  </main>
+  <script src="{{ url_for('static', filename='js/levels.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/physics.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/interface.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+</body>
+</html>
